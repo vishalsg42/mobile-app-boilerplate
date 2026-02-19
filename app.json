@@ -1,4 +1,5 @@
 {
-  "name": "MyApp",
-  "displayName": "MyApp"
+    "name":  "RNBoilerplate",
+    "displayName":  "RNBoilerplate",
+    "version":  "1.0.0"
 }

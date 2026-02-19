@@ -71,19 +71,23 @@ def enableProguardInReleaseBuilds = false
  * this variant is about 6MiB larger per architecture than default.
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+// Load app.json to get version
+def appJsonFile = rootProject.file("../app.json")
+def appJson = new groovy.json.JsonSlurper().parse(appJsonFile)
+def appVersion = appJson.version ?: "1.0.0"
 
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.myapp"
+    namespace "com.kloudfirst.example"
     defaultConfig {
-        applicationId "com.myapp"
+        applicationId "com.kloudfirst.example"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName appVersion
     }
     signingConfigs {
         debug {
@@ -117,3 +121,5 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+
